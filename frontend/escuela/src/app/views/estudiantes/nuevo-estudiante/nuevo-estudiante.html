@@ -1,0 +1,98 @@
+<div class="container mt-4 mb-4">
+    <div class="row justify-content-center">
+        <div class="col-12 col-lg-8 col-xl-7">
+            <div class="card shadow-sm">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0 d-flex align-items-center gap-2">
+                        <i class="bi bi-person-plus-fill"></i>
+                        @if (id > 0) { Editar estudiante } @else { Nuevo estudiante }
+                    </h5>
+                </div>
+
+                <div class="card-body p-3 p-md-4">
+                    <form [formGroup]="frmEstudiantes" novalidate (submit)="grabar()">
+                        <div class="row g-3">
+                            <div class="col-12 col-md-6">
+                                <label for="nombre" class="form-label">Nombre</label>
+                                <input type="text" class="form-control" id="nombre" formControlName="nombre"
+                                    [class.is-invalid]="frmEstudiantes.get('nombre')?.invalid &&
+                                frmEstudiantes.get('nombre')?.touched" placeholder="Ingrese el nombre"
+                                    autocomplete="given-name">
+
+                                @if(frmEstudiantes.get('nombre')?.touched){
+                                @if(frmEstudiantes.get('nombre')?.hasError('required')){
+                                <div class="invalid-feedback">
+                                    El nombre es requerido
+                                </div>
+                                }
+                                }
+                            </div>
+
+                            <div class="col-12 col-md-6">
+                                <label for="apellido" class="form-label">Apellido</label>
+                                <input type="text" class="form-control" id="apellido" formControlName="apellido"
+                                    [class.is-invalid]="frmEstudiantes.get('apellido')?.invalid &&
+                                frmEstudiantes.get('apellido')?.touched" placeholder="Ingrese el apellido"
+                                    autocomplete="family-name">
+
+                                @if(frmEstudiantes.get('apellido')?.touched){
+                                @if(frmEstudiantes.get('apellido')?.hasError('required')){
+                                <div class="invalid-feedback">
+                                    El apellido es requerido
+                                </div>
+                                }
+                                }
+                            </div>
+
+                            <div class="col-12 col-md-6">
+                                <label for="fecha_nacimiento" class="form-label">Fecha de nacimiento</label>
+                                <input type="date" class="form-control" id="fecha_nacimiento"
+                                    formControlName="fecha_nacimiento"
+                                    [class.is-invalid]="frmEstudiantes.get('fecha_nacimiento')?.invalid &&
+                                frmEstudiantes.get('fecha_nacimiento')?.touched">
+
+                                @if(frmEstudiantes.get('fecha_nacimiento')?.touched){
+                                @if(frmEstudiantes.get('fecha_nacimiento')?.hasError('required')){
+                                <div class="invalid-feedback">
+                                    La fecha de nacimiento es requerida
+                                </div>
+                                }
+                                }
+                            </div>
+
+                            <div class="col-12 col-md-6">
+                                <label for="grado" class="form-label">Grado</label>
+                                <select class="form-select" id="grado" formControlName="grado"
+                                    [class.is-invalid]="frmEstudiantes.get('grado')?.invalid &&
+                                frmEstudiantes.get('grado')?.touched">
+                                    <option value="" disabled selected>Seleccione el grado</option>
+                                    @for (grado of grados; track grado) {
+                                    <option [value]="grado">{{ grado }}</option>
+                                    }
+                                </select>
+
+                                @if(frmEstudiantes.get('grado')?.touched){
+                                @if(frmEstudiantes.get('grado')?.hasError('required')){
+                                <div class="invalid-feedback">
+                                    El grado es requerido
+                                </div>
+                                }
+                                }
+                            </div>
+                        </div>
+
+                        <div class="d-flex flex-column flex-sm-row justify-content-end gap-2 mt-4">
+                            <button type="button" class="btn btn-secondary w-movil-100" routerLink="/estudiantes">
+                                <i class="bi bi-x-circle me-1"></i> Cancelar
+                            </button>
+                            <button type="submit" class="btn btn-primary w-movil-100"
+                                [disabled]="!frmEstudiantes.valid">
+                                <i class="bi bi-floppy me-1"></i> Guardar estudiante
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,94 @@
+<div class="container mt-4 mb-4">
+    <div class="row justify-content-center">
+        <div class="col-12 col-lg-8 col-xl-7">
+            <div class="card shadow-sm">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0 d-flex align-items-center gap-2">
+                        <i class="bi bi-journal-plus"></i>
+                        @if (id > 0) { Editar asignación } @else { Nueva asignación }
+                    </h5>
+                </div>
+
+                <div class="card-body p-3 p-md-4">
+                    <form [formGroup]="frmAsignaciones" novalidate (submit)="grabar()">
+                        <div class="row g-3">
+                            <div class="col-12">
+                                <label for="profesor_id" class="form-label">Profesor</label>
+                                <select class="form-select" id="profesor_id" formControlName="profesor_id"
+                                    [class.is-invalid]="frmAsignaciones.get('profesor_id')?.invalid &&
+                                frmAsignaciones.get('profesor_id')?.touched">
+                                    <option value="" disabled selected>Seleccione el profesor</option>
+                                    @for (profesor of listaProfesores; track profesor.profesor_id) {
+                                    <option [ngValue]="profesor.profesor_id">
+                                        {{ profesor.nombre }} {{ profesor.apellido }} — {{ profesor.especialidad }}
+                                    </option>
+                                    }
+                                </select>
+
+                                @if(frmAsignaciones.get('profesor_id')?.touched){
+                                @if(frmAsignaciones.get('profesor_id')?.hasError('required')){
+                                <div class="invalid-feedback">
+                                    El profesor es requerido
+                                </div>
+                                }
+                                }
+                            </div>
+
+                            <div class="col-12 col-md-6">
+                                <label for="grado" class="form-label">Grado (clase)</label>
+                                <select class="form-select" id="grado" formControlName="grado"
+                                    [class.is-invalid]="frmAsignaciones.get('grado')?.invalid &&
+                                frmAsignaciones.get('grado')?.touched">
+                                    <option value="" disabled selected>Seleccione el grado</option>
+                                    @for (grado of grados; track grado) {
+                                    <option [value]="grado">{{ grado }}</option>
+                                    }
+                                </select>
+
+                                @if(frmAsignaciones.get('grado')?.touched){
+                                @if(frmAsignaciones.get('grado')?.hasError('required')){
+                                <div class="invalid-feedback">
+                                    El grado es requerido
+                                </div>
+                                }
+                                }
+                            </div>
+
+                            <div class="col-12 col-md-6">
+                                <label for="materia" class="form-label">Materia</label>
+                                <input type="text" class="form-control" id="materia" formControlName="materia"
+                                    list="lista-materias"
+                                    [class.is-invalid]="frmAsignaciones.get('materia')?.invalid &&
+                                frmAsignaciones.get('materia')?.touched" placeholder="Ingrese la materia"
+                                    autocomplete="off">
+                                <datalist id="lista-materias">
+                                    @for (materia of materias; track materia) {
+                                    <option [value]="materia"></option>
+                                    }
+                                </datalist>
+
+                                @if(frmAsignaciones.get('materia')?.touched){
+                                @if(frmAsignaciones.get('materia')?.hasError('required')){
+                                <div class="invalid-feedback">
+                                    La materia es requerida
+                                </div>
+                                }
+                                }
+                            </div>
+                        </div>
+
+                        <div class="d-flex flex-column flex-sm-row justify-content-end gap-2 mt-4">
+                            <button type="button" class="btn btn-secondary w-movil-100" routerLink="/asignaciones">
+                                <i class="bi bi-x-circle me-1"></i> Cancelar
+                            </button>
+                            <button type="submit" class="btn btn-primary w-movil-100"
+                                [disabled]="!frmAsignaciones.valid">
+                                <i class="bi bi-floppy me-1"></i> Guardar asignación
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
